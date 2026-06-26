@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Watch Website</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Georgia", serif;
+      background: #050505;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-size: 26px;
+      letter-spacing: 4px;
+      color: #d4af37;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, rgba(212,175,55,0.25), transparent 35%),
+        linear-gradient(120deg, #000, #111, #000);
+      overflow: hidden;
+    }
+
+    .gold-circle {
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(212,175,55,0.5);
+      border-radius: 50%;
+      animation: rotate 18s linear infinite;
+      box-shadow: 0 0 80px rgba(212,175,55,0.25);
+    }
+
+    .watch {
+      position: absolute;
+      width: 280px;
+      height: 430px;
+      border-radius: 45%;
+      background: linear-gradient(145deg, #151515, #000);
+      border: 8px solid #d4af37;
+      box-shadow:
+        0 0 40px rgba(212,175,55,0.6),
+        inset 0 0 30px rgba(255,255,255,0.08);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .watch::before {
+      content: "";
+      position: absolute;
+      top: 35px;
+      left: 35px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 5px solid #d4af37;
+      background: radial-gradient(circle, #111, #000);
+    }
+
+    .watch::after {
+      content: "LUXE";
+      position: absolute;
+      top: 110px;
+      left: 88px;
+      color: #d4af37;
+      font-size: 24px;
+      letter-spacing: 4px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      margin-top: 520px;
+    }
+
+    .hero h1 {
+      font-size: 68px;
+      letter-spacing: 6px;
+      color: #fff;
+      text-shadow: 0 0 30px rgba(212,175,55,0.5);
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .hero p {
+      margin-top: 18px;
+      font-size: 18px;
+      color: #ccc;
+      letter-spacing: 2px;
+      animation: fadeUp 1.6s ease forwards;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 15px 38px;
+      border: 1px solid #d4af37;
+      background: transparent;
+      color: #d4af37;
+      font-size: 15px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: 0.4s;
+    }
+
+    .btn:hover {
+      background: #d4af37;
+      color: #000;
+      box-shadow: 0 0 35px rgba(212,175,55,0.8);
+      transform: translateY(-4px);
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 10%;
+      background: #080808;
+    }
+
+    .section-title {
+      font-size: 48px;
+      color: #d4af37;
+      margin-bottom: 30px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about p {
+      color: #ccc;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    .glass-card {
+      padding: 45px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(212,175,55,0.25);
+      box-shadow: 0 0 50px rgba(0,0,0,0.5);
+      backdrop-filter: blur(15px);
+      transition: 0.4s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 0 45px rgba(212,175,55,0.3);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .product {
+      padding: 40px;
+      border-radius: 25px;
+      background: linear-gradient(145deg, #111, #050505);
+      border: 1px solid rgba(212,175,55,0.25);
+      text-align: center;
+      transition: 0.4s;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(212,175,55,0.35);
+    }
+
+    .product-img {
+      width: 120px;
+      height: 170px;
+      margin: auto;
+      border-radius: 45%;
+      border: 5px solid #d4af37;
+      background: #000;
+      margin-bottom: 25px;
+    }
+
+    .product h3 {
+      color: #d4af37;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .product p {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      background: #000;
+      color: #888;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-25px) rotate(3deg); }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      header {
+        padding: 20px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .watch {
+        width: 220px;
+        height: 340px;
+      }
+
+      .gold-circle {
+        width: 330px;
+        height: 330px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 90px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">LUXE</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#about">Story</a>
+      <a href="#collection">Collection</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="gold-circle"></div>
+    <div class="watch"></div>
+
+    <div class="hero-content">
+      <h1>TIMELESS LUXURY</h1>
+      <p>Crafted for those who value elegance</p>
+      <button class="btn">Explore Collection</button>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2 class="section-title">Luxury In Every Detail</h2>
+        <p>
+          Experience a premium collection designed with elegance, precision and
+          class. This website style is perfect for luxury watches, jewellery,
+          perfumes, clothing brands and high-end products.
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <h2 style="color:#d4af37; margin-bottom:15px;">Premium Design</h2>
+        <p>
+          Smooth animations, glass effect cards, gold theme, dark background and
+          luxury typography make the website feel rich and professional.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection">
+    <h2 class="section-title">Signature Collection</h2>
+
+    <div class="products">
+      <div class="product">
+        <div class="product-img"></div>
+        <h3>Royal Gold</h3>
+        <p>Elegant luxury watch with premium gold finishing.</p>
+      </div>
+
+      <div class="product">
+        <div class="product-img"></div>
+        <h3>Midnight Black</h3>
+        <p>Dark aesthetic design made for modern luxury lovers.</p>
+      </div>
+
+      <div class="product">
+        <div class="product-img"></div>
+        <h3>Classic Elite</h3>
+        <p>Timeless style with rich premium detailing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Book Your Luxury Experience</h2>
+    <p style="color:#ccc; font-size:18px; line-height:1.8;">
+      Want a premium website like this for your brand? Contact us today.
+    </p>
+    <button class="btn" onclick="window.location.href='https://wa.me/917972219776'">
+      WhatsApp Now
+    </button>
+  </section>
+
+  <footer>
+    © 2026 LUXURY. Designed with premium style.
+  </footer>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      const watch = document.querySelector(".watch");
+      let scroll = window.scrollY;
+      watch.style.transform = `translateY(${scroll * 0.25}px) rotate(${scroll * 0.04}deg)`;
+    });
+  </script>
+
+</body>
+</html>
